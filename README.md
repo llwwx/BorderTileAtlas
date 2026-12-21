@@ -1,5 +1,7 @@
 # BorderTileAtlas
 
+[![CI](https://github.com/llwwx/BorderTileAtlas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/BorderTileAtlas/actions/workflows/ci.yml)
+
 **Plan raster inference windows and a non-overlapping ownership crop.**
 
 ![Actual fixture results](assets/demo.svg)
