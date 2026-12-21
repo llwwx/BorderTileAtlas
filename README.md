@@ -1,2 +1,84 @@
 # BorderTileAtlas
-Plan raster inference windows and a non-overlapping ownership crop. | 栅格切片、填充和无重叠归属规划。
+
+**Plan raster inference windows and a non-overlapping ownership crop.**
+
+![Actual fixture results](assets/demo.svg)
+
+[中文说明](README.zh-CN.md) · [Input examples](examples/) · [Tests](tests/) · [License](LICENSE)
+
+## Interactive local demo
+
+Open [demo/index.html](demo/index.html) in a browser. Edit JSON or select a fixture, then inspect the plot and diagnostic JSON. No upload or network required. Use the CLI for large inputs.
+
+![Actual browser demo](assets/browser.png)
+
+## Why
+
+Generate stride windows, right/bottom padding and ownership crops across a rectangular image. Every original pixel belongs to one output core; overlapping inference context stays available.
+
+## Quick start
+
+Python 3.11+, no runtime dependencies, GPU, API keys, or network calls.
+
+```bash
+python -m pip install .
+bordertileatlas examples/clean.json
+bordertileatlas examples/flagged.json --json
+```
+
+Or run without installing: `python bordertileatlas.py examples/clean.json`.
+
+## Input contract
+
+width,height,tile_width,tile_height,stride_x,stride_y positive integer; strides <= tile sizes; max_pad_fraction 0..1. Max 100000 windows. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
+The analysis API returns a JSON-serializable report with `schema_version`, `ok`, `summary`, and `details`.
+
+```python
+import json
+from pathlib import Path
+from bordertileatlas import analyze
+
+path = Path("examples/clean.json")
+result = analyze(json.loads(path.read_text(encoding="utf-8")), path.parent)
+print(result["summary"])
+```
+
+## Real outputs (synthetic inputs)
+
+### Clean fixture
+
+```text
+tiles: 6
+owned_pixels: 63
+padded_pixels: 8
+pad_fraction: 0.08333333333333333
+exit: 0
+```
+### Flagged fixture
+
+```text
+tiles: 1
+owned_pixels: 6
+padded_pixels: 58
+pad_fraction: 0.90625
+exit: 1
+```
+
+
+Exit codes: **0** means policy passed, **1** means valid input flagged a policy failure, **2** means invalid input.
+Use `--json` for automation; reports are also committed in `examples/`.
+
+## Limits
+
+Top-left anchored grid; pad only right/bottom. Ownership assigns pixels to earliest stride cell (not weighted blending). No image read.
+
+## Development
+
+```bash
+python -m unittest discover -s tests -v
+python -m pip install build
+python -m build
+```
+
+The workflow tests Linux, Windows, and macOS after installing a built wheel. See [CONTRIBUTING](CONTRIBUTING.md).
+No remote services or physical devices are required. Licensed 0BSD.

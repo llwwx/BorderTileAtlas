@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "tiles": 6,
+    "owned_pixels": 63,
+    "padded_pixels": 8,
+    "pad_fraction": 0.08333333333333333
+  },
+  "details": {
+    "windows": [
+      {
+        "window": [
+          0,
+          0,
+          4,
+          4
+        ],
+        "valid": [
+          4,
+          4
+        ],
+        "pad_right_bottom": [
+          0,
+          0
+        ],
+        "ownership": [
+          0,
+          0,
+          3,
+          3
+        ]
+      },
+      {
+        "window": [
+          3,
+          0,
+          4,
+          4
+        ],
+        "valid": [
+          4,
+          4
+        ],
+        "pad_right_bottom": [
+          0,
+          0
+        ],
+        "ownership": [
+          3,
+          0,
+          3,
+          3
+        ]
+      },
+      {
+        "window": [
+          6,
+          0,
+          4,
+          4
+        ],
+        "valid": [
+          3,
+          4
+        ],
+        "pad_right_bottom": [
+          1,
+          0
+        ],
+        "ownership": [
+          6,
+          0,
+          3,
+          3
+        ]
+      },
+      {
+        "window": [
+          0,
+          3,
+          4,
+          4
+        ],
+        "valid": [
+          4,
+          4
+        ],
+        "pad_right_bottom": [
+          0,
+          0
+        ],
+        "ownership": [
+          0,
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "window": [
+          3,
+          3,
+          4,
+          4
+        ],
+        "valid": [
+          4,
+          4
+        ],
+        "pad_right_bottom": [
+          0,
+          0
+        ],
+        "ownership": [
+          3,
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "window": [
+          6,
+          3,
+          4,
+          4
+        ],
+        "valid": [
+          3,
+          4
+        ],
+        "pad_right_bottom": [
+          1,
+          0
+        ],
+        "ownership": [
+          6,
+          3,
+          3,
+          4
+        ]
+      }
+    ],
+    "grid": [
+      3,
+      2
+    ]
+  }
+}

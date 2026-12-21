@@ -1,0 +1,9 @@
+{
+  "width": 2,
+  "height": 3,
+  "tile_width": 8,
+  "tile_height": 8,
+  "stride_x": 4,
+  "stride_y": 4,
+  "max_pad_fraction": 0.2
+}

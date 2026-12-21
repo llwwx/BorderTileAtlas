@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "tiles": 1,
+    "owned_pixels": 6,
+    "padded_pixels": 58,
+    "pad_fraction": 0.90625
+  },
+  "details": {
+    "windows": [
+      {
+        "window": [
+          0,
+          0,
+          8,
+          8
+        ],
+        "valid": [
+          2,
+          3
+        ],
+        "pad_right_bottom": [
+          6,
+          5
+        ],
+        "ownership": [
+          0,
+          0,
+          2,
+          3
+        ]
+      }
+    ],
+    "grid": [
+      1,
+      1
+    ]
+  }
+}
