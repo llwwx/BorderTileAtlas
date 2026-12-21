@@ -25,7 +25,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(
         executable_path=os.getenv("CHROMIUM_EXECUTABLE"), args=["--no-sandbox"]
     )
-    page = browser.new_page(viewport={"width": 1280, "height": 770})
+    page = browser.new_page(viewport={"width": 1280, "height": 770}, accept_downloads=True)
     page.goto((root / "demo/index.html").as_uri())
     for case, status in [("clean", "PASS"), ("flagged", "REVIEW")]:
         page.locator("#" + case).click()
@@ -35,6 +35,31 @@ with sync_playwright() as p:
             page.evaluate("(x)=>window.analyze(x)", data),
             json.loads((root / "examples" / (case + ".report.json")).read_text(encoding="utf8")),
         )
+    with page.expect_download() as event:
+        page.locator("#download").click()
+    downloaded = json.loads(event.value.path().read_text(encoding="utf-8"))
+    assert downloaded == json.loads(page.locator("#output").text_content())
+    page.locator("#input").fill("{}")
+    assert page.locator("#download").is_disabled()
+    assert page.locator("#status").inner_text() == "EDITED · ANALYZE"
+    assert page.locator("#output").text_content() == ""
+    page.locator("#input").fill(
+        json.dumps(
+            {
+                "width": 10000000,
+                "height": 10000000,
+                "tile_width": 9999900,
+                "tile_height": 9999900,
+                "stride_x": 10,
+                "stride_y": 10,
+                "max_pad_fraction": 1,
+            }
+        )
+    )
+    page.locator("#run").click()
+    assert page.locator("#status").inner_text() == "INVALID INPUT"
+    assert "Python CLI for exact counts" in page.locator("#chart").inner_text()
+    page.locator("#clean").click()
     page.set_viewport_size({"width": 400, "height": 860})
     assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
     page.locator("#input").fill("{")

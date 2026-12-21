@@ -69,3 +69,46 @@ class AcceptanceTest(unittest.TestCase):
     def test_stride(self):
         with self.assertRaises(ValueError):
             analyze(dict(GOOD, stride_x=5), ROOT)
+
+    def test_ownership_local_crop_reconstruction_for_varied_tiles_and_strides(self):
+        # Reconstruct coordinate-coded pixels from each local prediction, independent of the
+        # summary count, proving actual crop and destination offsets are consistent.
+        for w, h, tw, th, sx, sy in [(11, 8, 5, 3, 2, 1), (3, 2, 6, 4, 3, 2), (9, 5, 3, 5, 3, 5)]:
+            r = analyze(
+                dict(
+                    GOOD, width=w, height=h, tile_width=tw, tile_height=th, stride_x=sx, stride_y=sy
+                ),
+                ROOT,
+            )
+            actual = {}
+            for part in r["details"]["windows"]:
+                x, y, _, _ = part["window"]
+                xx, yy, ow, oh = part["ownership"]
+                self.assertEqual((x, y), (xx, yy))
+                vw, vh = part["valid"]
+                self.assertLessEqual(ow, vw)
+                self.assertLessEqual(oh, vh)
+                prediction = [[(x + i, y + j) for i in range(tw)] for j in range(th)]
+                for j in range(oh):
+                    for i in range(ow):
+                        pos = (xx + i, yy + j)
+                        self.assertNotIn(pos, actual)
+                        actual[pos] = prediction[j][i]
+            self.assertEqual(actual, {(i, j): (i, j) for i in range(w) for j in range(h)})
+
+    def test_large_python_totals_are_exact(self):
+        r = analyze(
+            dict(
+                GOOD,
+                width=10_000_000,
+                height=10_000_000,
+                tile_width=9_999_900,
+                tile_height=9_999_900,
+                stride_x=10,
+                stride_y=10,
+            ),
+            ROOT,
+        )
+        self.assertEqual(r["summary"]["owned_pixels"], 100_000_000_000_000)
+        self.assertEqual(r["summary"]["tiles"], 121)
+        self.assertEqual(r["summary"]["padded_pixels"], 0)

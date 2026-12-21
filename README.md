@@ -10,7 +10,7 @@
 
 ## Interactive local demo
 
-Open [demo/index.html](demo/index.html) in a browser. Edit JSON or select a fixture, then inspect the plot and diagnostic JSON. No upload or network required. Use the CLI for large inputs.
+Open [demo/index.html](demo/index.html) in a browser. Edit JSON or select a fixture, then inspect the plot and diagnostic JSON. No upload or network required. Download the complete JSON plan after analysis. Use the CLI for large inputs, including any total number of inference pixels beyond the browser safe integer range.
 
 ![Actual browser demo](assets/browser.png)
 
@@ -32,7 +32,7 @@ Or run without installing: `python bordertileatlas.py examples/clean.json`.
 
 ## Input contract
 
-width,height,tile_width,tile_height,stride_x,stride_y positive integer; strides <= tile sizes; max_pad_fraction 0..1. Max 100000 windows. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
+width,height,tile_width,tile_height,stride_x,stride_y integers from 1 to 10,000,000; strides <= tile sizes; max_pad_fraction 0..1. Max 100000 windows. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
 The analysis API returns a JSON-serializable report with `schema_version`, `ok`, `summary`, and `details`.
 
 ```python
@@ -72,7 +72,17 @@ Use `--json` for automation; reports are also committed in `examples/`.
 
 ## Limits
 
-Top-left anchored grid; pad only right/bottom. Ownership assigns pixels to earliest stride cell (not weighted blending). No image read.
+Top-left anchored grid; pad only right/bottom. Ownership uses top-left stride cells, with the last row and column extending to the image boundary. An overlap belongs to exactly one output core, not to the earliest tile covering it. No weighted blending or image reading.
+
+### Stitch output tiles without double writing
+
+Each `window=[x,y,tw,th]` is a requested tile in global image coordinates. Read `valid=[vw,vh]` pixels, pad to the tile size, and infer. Each `ownership=[x,y,ow,oh]` is the unique global output rectangle; the corresponding local prediction crop begins at `[0,0]`. For an array with spatial axes first (e.g. NumPy):
+
+```python
+output[y : y + oh, x : x + ow] = tile_prediction[:oh, :ow]
+```
+
+Padding is never written to the output, and the ownership rectangles together cover all original pixels exactly once. For non-spatial trailing channels, keep them intact as in the example.
 
 ## Development
 
