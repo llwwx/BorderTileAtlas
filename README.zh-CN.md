@@ -1,26 +1,134 @@
 <div align="center">
 
-<h1>BorderTileAtlas</h1>
+<img src="assets/banner.zh-CN.svg" alt="BorderTileAtlas · 切片步长、边界填充及无遗漏/重复归属裁剪规划" width="100%">
 
-<p><strong>遥感栅格切片归属与边界填充规划</strong></p>
+**切片步长、边界填充及无遗漏/重复归属裁剪规划**
 
-<p>精确影像覆盖 · 明确填充预算 · 可复现切片计划</p>
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
-<p>
-  <a href="https://github.com/llwwx/BorderTileAtlas/actions/workflows/ci.yml"><img src="https://github.com/llwwx/BorderTileAtlas/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-0BSD-475569?style=flat-square" alt="0BSD license"></a>
-  <img src="https://img.shields.io/badge/offline-local%20first-0D9488?style=flat-square" alt="Offline, local first">
-</p>
+[English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/BorderTileAtlas/actions/workflows/ci.yml)
 
-<p><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="https://github.com/llwwx/BorderTileAtlas/archive/refs/heads/main.zip">下载源码 ZIP</a> · <a href="examples/">样例数据</a> · <a href="tests/">测试</a></p>
+[快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
-
-
-<img src="assets/browser.png" alt="本地浏览器展示唯一归属裁剪与填充窗口" width="900">
 </div>
 
-## 为大幅影像规划不漏写、不重复写的切片推理
+## 为什么用 BorderTileAtlas
+
+- 相邻窗口重复写入。
+- 边界像元缺失。
+- 填充区域占比过高。
+
+<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · pad_fraction" width="100%">
+
+## 快速开始
+
+下载仓库后，在浏览器中打开 [demo/index.html](demo/index.html)，可选择内置样例或直接修改输入。
+
+在仓库根目录使用 **Python 3.11 或更高版本** 即可运行，只需标准库。
+
+```bash
+python bordertileatlas.py examples/clean.json
+python -m pip install .
+bordertileatlas examples/clean.json --json
+```
+
+下一条命令预期返回退出码 1。查看报告即可定位触发复核的原因。
+
+```bash
+bordertileatlas examples/flagged.json
+```
+
+<img src="assets/demo.zh-CN.svg" alt="BorderTileAtlas 两组示例的终端输出及退出码 0 和 1" width="100%">
+
+## 工作原理
+
+按步长规划重叠读取窗口与互斥写入区域。
+
+## 集成示例
+
+### 只改一处，验证判定边界
+
+在内存中修改通过检查的样例，观察判定如何改变。原文件保持不变。
+
+```python
+import json
+from pathlib import Path
+from bordertileatlas import analyze
+
+path = Path("examples/clean.json")
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["max_pad_fraction"] = 0
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
+```
+
+预期摘要
+
+```json
+{
+  "tiles": 6,
+  "owned_pixels": 63,
+  "padded_pixels": 8,
+  "pad_fraction": 0.08333333333333333
+}
+```
+
+### 持续集成检查
+
+安装后可在流水线中运行通过样例并保存 JSON 报告。将输入路径换成自己的文件即可执行相同检查。
+
+```bash
+bordertileatlas examples/clean.json --json > report.json
+```
+
+## 输入与输出
+
+下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
+
+| 输入字段 | clean | flagged |
+| --- | --- | --- |
+| `width` | `9` | `2` |
+| `height` | `7` | `3` |
+| `tile_width` | `4` | `8` |
+| `tile_height` | `4` | `8` |
+| `stride_x` | `3` | `4` |
+| `stride_y` | `3` | `4` |
+| `max_pad_fraction` | `0.2` | `0.2` |
+
+报告包含版本 `schema_version`、布尔判定 `ok`、摘要 `summary` 和明细 `details`。以下为两份样例的实测摘要。
+
+| 摘要字段 | clean | flagged |
+| --- | --- | --- |
+| `tiles` | `6` | `1` |
+| `owned_pixels` | `63` | `6` |
+| `padded_pixels` | `8` | `58` |
+| `pad_fraction` | `0.08333333333333333` | `0.90625` |
+
+[clean.report.json](examples/clean.report.json) · [flagged.report.json](examples/flagged.report.json)
+
+## 命令行参考
+
+```text
+bordertileatlas [-h] [--version] [--json] input
+```
+
+使用 `--json` 输出结构化报告，`--version` 查看版本，`-h` 显示帮助。
+
+| 退出码 | 含义 |
+| ---: | --- |
+| 0 | 输入通过了所配置的检查。 |
+| 1 | 输入有效，检查结果需要复核。请查看 `details`。 |
+| 2 | 命令或输入有误。请查看标准错误流后再试。 |
+
+## 适用范围与限制
+
+具体假设和边界条件见下方使用详解。
+
+## 使用详解
+
+### 为大幅影像规划不漏写、不重复写的切片推理
 
 大幅遥感栅格常无法整除模型输入尺寸。重叠切片提供上下文，但容易导致重复写入、边缘空洞或填充像素混入输出。BorderTileAtlas 分离推理窗口与唯一输出归属矩形，并明确计算填充预算。
 
@@ -32,13 +140,11 @@
 | 填充预算 | 填充像素数及占推理输入总像素比例 |
 | 工程集成 | JSON 规划文件与无需栅格 I/O 的 Python API |
 
-## 快速开始
+### 快速开始
 
 ### 交互浏览器
 
 [下载源码 ZIP](https://github.com/llwwx/BorderTileAtlas/archive/refs/heads/main.zip) 并解压，用现代浏览器打开其中的 `demo/index.html`（GitHub 文件预览仅展示代码）。编辑输入，点击 **Analyze**，使用 **Download JSON** 下载完整规划。
-
-
 
 ### Python CLI
 
@@ -58,7 +164,7 @@ bordertileatlas examples/clean.json --json
 
 运行源码或现成 HTML 无需联网、GPU、栅格处理库或 API 密钥。
 
-## 可复现实例
+### 可复现实例
 
 [干净样例](examples/clean.json)：9 × 7 影像，4 × 4 推理窗口，水平与垂直步长均为 3。
 
@@ -79,11 +185,9 @@ bordertileatlas examples/clean.json --json
 | [9 × 7 影像](examples/clean.report.json) | 6 | 63 | 8 | 8.33% | 0 |
 | [2 × 3 影像，8 × 8 切片](examples/flagged.report.json) | 1 | 6 | 58 | 90.63% | 1 |
 
-<img src="assets/demo.svg" alt="合成样例的实际计算结果" width="760">
-
 表中数值为合成样例实际输出。干净样例的 3 × 2 窗口网格共包含 96 个推理输入像素（含重叠与填充），归属像素 63 恰为原始 9 × 7 影像覆盖范围。
 
-## 输入与输出：区分窗口和归属矩形
+### 输入与输出：区分窗口和归属矩形
 
 尺寸和步长为 1 至 10,000,000 的整数。步长不能超过对应窗口尺寸。`max_pad_fraction` 是 0 至 1 的阈值。最多接受 100,000 个窗口。
 
@@ -110,7 +214,7 @@ output[y : y + oh, x : x + ow] = tile_prediction[:oh, :ow]
 
 `--json` 返回 `schema_version`、`ok`、`summary`、`details`，含所有窗口与网格尺寸。退出码 **0** 表示填充比例不超阈值，**1** 表示超阈值，**2** 表示输入有误。
 
-## Python API
+### Python API
 
 ```python
 import json
@@ -122,13 +226,13 @@ result = analyze(json.loads(path.read_text(encoding="utf-8")), path.parent)
 print(result["details"]["windows"][-1])
 ```
 
-## 适用边界
+### 适用边界
 
 网格从左上角起始，仅右侧/底部填充。不读取影像、不执行地理配准重采样、不指定填充像素值、不进行加权融合。工具生成精确的输出归属规划，而非模型预测质量保证。
 
 当推理输入的像素总数超出 JavaScript 安全整数范围时，浏览器会拒绝计算，此时用 Python CLI 获得精确大整数计数。大规划的可视化会省略绘制全部矩形，但完整下载 JSON 仍包含所有接受的窗口。
 
-## 开发与验证
+### 开发与验证
 
 ```bash
 python -m unittest discover -s tests -v
@@ -139,3 +243,23 @@ python -m build
 测试覆盖原始像素唯一归属、不同窗口与步长的实际裁剪重建、填充计数及精确大整数。[持续集成](.github/workflows/ci.yml) 在 Linux、Windows、macOS 上构建 wheel 并验证安装后的命令行。可选 Chromium 浏览器与下载测试见 [tools/check_browser.py](tools/check_browser.py)，需 Playwright/Chromium。
 
 [问题反馈](https://github.com/llwwx/BorderTileAtlas/issues) · [贡献指南](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [0BSD 许可证](LICENSE)
+
+## 开发验证
+
+仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
+
+```bash
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m build
+python -m pip install dist/*.whl
+python -m unittest discover -s tests -v
+python tools/check_release.py
+```
+
+[测试](tests/) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+
+## 许可证
+
+[Zero-Clause BSD (0BSD)](LICENSE)
