@@ -12,6 +12,51 @@
 
 </div>
 
+## One minute · Keep seams away from tile edges
+
+Run a 6 × 5 model window at strides 4 × 3. With `"ownership_mode":"center"`, the lower-right tile drops a one-pixel margin on top and left. Try **Center seams** in the [offline demo](demo/index.html).
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python bordertileatlas.py examples/center_seams.json --json
+```
+
+[Input](examples/center_seams.json) · [Full report](examples/center_seams.report.json) · Exit `0` · `details.windows[3]`
+
+```json
+{
+  "window": [
+    4,
+    3,
+    6,
+    5
+  ],
+  "valid": [
+    6,
+    4
+  ],
+  "pad_right_bottom": [
+    0,
+    1
+  ],
+  "ownership": [
+    5,
+    4,
+    5,
+    3
+  ],
+  "local_crop": [
+    1,
+    1,
+    5,
+    3
+  ]
+}
+```
+
+Use `local_crop` for the tile read and `ownership` for the mosaic write. Both are zero-based `[x,y,width,height]`. Each interior boundary moves by `floor((tile − stride) / 2)` into the overlap. The later tile receives any odd extra pixel. Outer edges stay clipped to the source. Default `stride` keeps the original plan. There is no blending or resampling.
+
 ## Why BorderTileAtlas?
 
 - Two windows write one pixel.

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "tiles": 4,
+    "owned_pixels": 70,
+    "padded_pixels": 12,
+    "pad_fraction": 0.1
+  },
+  "details": {
+    "windows": [
+      {
+        "window": [
+          0,
+          0,
+          6,
+          5
+        ],
+        "valid": [
+          6,
+          5
+        ],
+        "pad_right_bottom": [
+          0,
+          0
+        ],
+        "ownership": [
+          0,
+          0,
+          5,
+          4
+        ],
+        "local_crop": [
+          0,
+          0,
+          5,
+          4
+        ]
+      },
+      {
+        "window": [
+          4,
+          0,
+          6,
+          5
+        ],
+        "valid": [
+          6,
+          5
+        ],
+        "pad_right_bottom": [
+          0,
+          0
+        ],
+        "ownership": [
+          5,
+          0,
+          5,
+          4
+        ],
+        "local_crop": [
+          1,
+          0,
+          5,
+          4
+        ]
+      },
+      {
+        "window": [
+          0,
+          3,
+          6,
+          5
+        ],
+        "valid": [
+          6,
+          4
+        ],
+        "pad_right_bottom": [
+          0,
+          1
+        ],
+        "ownership": [
+          0,
+          4,
+          5,
+          3
+        ],
+        "local_crop": [
+          0,
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "window": [
+          4,
+          3,
+          6,
+          5
+        ],
+        "valid": [
+          6,
+          4
+        ],
+        "pad_right_bottom": [
+          0,
+          1
+        ],
+        "ownership": [
+          5,
+          4,
+          5,
+          3
+        ],
+        "local_crop": [
+          1,
+          1,
+          5,
+          3
+        ]
+      }
+    ],
+    "grid": [
+      2,
+      2
+    ]
+  }
+}

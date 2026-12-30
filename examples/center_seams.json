@@ -1,0 +1,10 @@
+{
+  "width": 10,
+  "height": 7,
+  "tile_width": 6,
+  "tile_height": 5,
+  "stride_x": 4,
+  "stride_y": 3,
+  "max_pad_fraction": 0.2,
+  "ownership_mode": "center"
+}

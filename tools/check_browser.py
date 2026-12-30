@@ -60,6 +60,21 @@ with sync_playwright() as p:
     assert page.locator("#status").inner_text() == "INVALID INPUT"
     assert "Python CLI for exact counts" in page.locator("#chart").inner_text()
     page.locator("#clean").click()
+    page.locator("#center_seams").click()
+    expected = json.loads(
+        (root / "examples" / "center_seams.report.json").read_text(encoding="utf8")
+    )
+    source = json.loads((root / "examples" / "center_seams.json").read_text(encoding="utf8"))
+    assert json.loads(page.locator("#input").input_value()) == source
+    assert same(json.loads(page.locator("#output").text_content()), expected)
+    assert page.locator("#status").inner_text() == ("PASS" if expected["ok"] else "REVIEW")
+    with page.expect_download() as saved:
+        page.locator("#download").click()
+    assert same(json.loads(saved.value.path().read_text(encoding="utf8")), expected)
+    page.locator("#input").fill("{}")
+    assert page.locator("#download").is_disabled()
+    assert not page.locator("#output").text_content()
+    page.locator("#center_seams").click()
     page.set_viewport_size({"width": 400, "height": 860})
     assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
     page.locator("#input").fill("{")

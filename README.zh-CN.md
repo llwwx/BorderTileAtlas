@@ -12,6 +12,51 @@
 
 </div>
 
+## 一分钟上手 · 让拼接缝远离瓦片边缘
+
+用 6 × 5 的模型窗口按 4 × 3 的步长滑动。设置 `"ownership_mode":"center"` 后，右下角瓦片在左边和上边各裁去一个像元。也可打开[离线演示](demo/index.html) 点击 **Center seams**。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python bordertileatlas.py examples/center_seams.json --json
+```
+
+[完整输入](examples/center_seams.json) · [完整报告](examples/center_seams.report.json) · 退出码 `0` · `details.windows[3]`
+
+```json
+{
+  "window": [
+    4,
+    3,
+    6,
+    5
+  ],
+  "valid": [
+    6,
+    4
+  ],
+  "pad_right_bottom": [
+    0,
+    1
+  ],
+  "ownership": [
+    5,
+    4,
+    5,
+    3
+  ],
+  "local_crop": [
+    1,
+    1,
+    5,
+    3
+  ]
+}
+```
+
+按 `local_crop` 从瓦片读取，按 `ownership` 写入拼接图。两者均采用从 0 开始的 `[x,y,宽,高]`。每条内部边界向重叠区内移动 `floor((窗口尺寸 − 步长) / 2)`，奇数多出的一格归后一个瓦片。外边缘只保留原图中的有效像元。默认 `stride` 保留原方案。工具不做融合或重采样。
+
 ## 为什么用 BorderTileAtlas
 
 - 相邻窗口重复写入。

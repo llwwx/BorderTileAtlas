@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Plan raster inference windows and a non-overlapping ownership crop."""
 
 from __future__ import annotations
 
@@ -51,11 +51,23 @@ PROJECT = "BorderTileAtlas"
 TAGLINE = "Plan raster inference windows and a non-overlapping ownership crop."
 
 
+def _axis_crop(index, count, tile, stride, valid, centered):
+    """Return local offset and extent. Place internal seams halfway into overlap."""
+    margin = (tile - stride) // 2 if centered else 0
+    start = margin if index else 0
+    stop = valid if index == count - 1 else stride + margin
+    return start, stop - start
+
+
 def analyze(data, base_dir):
     w, h, tw, th, sx, sy = [
         integer(data[k], 1, 10**7)
         for k in ("width", "height", "tile_width", "tile_height", "stride_x", "stride_y")
     ]
+    mode = data.get("ownership_mode", "stride")
+    if mode not in ("stride", "center"):
+        raise ValueError("ownership_mode must be stride or center")
+    centered = mode == "center"
     cap = num(data["max_pad_fraction"])
     if sx > tw or sy > th or not 0 <= cap <= 1:
         raise ValueError("stride or threshold")
@@ -72,8 +84,8 @@ def analyze(data, base_dir):
             x = ix * sx
             vw = min(tw, w - x)
             vh = min(th, h - y)
-            ow = vw if ix == nx - 1 else sx
-            oh = vh if iy == ny - 1 else sy
+            left, ow = _axis_crop(ix, nx, tw, sx, vw, centered)
+            top, oh = _axis_crop(iy, ny, th, sy, vh, centered)
             pad += tw * th - vw * vh
             owned += ow * oh
             out.append(
@@ -81,9 +93,11 @@ def analyze(data, base_dir):
                     "window": [x, y, tw, th],
                     "valid": [vw, vh],
                     "pad_right_bottom": [tw - vw, th - vh],
-                    "ownership": [x, y, ow, oh],
+                    "ownership": [x + left, y + top, ow, oh],
                 }
             )
+            if centered:
+                out[-1]["local_crop"] = [left, top, ow, oh]
     frac = pad / (len(out) * tw * th)
     return report(
         frac <= cap,
@@ -108,7 +122,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
