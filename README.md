@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="BorderTileAtlas · Plan raster inference windows and a non-overlapping ownership crop." width="100%">
+<img src="assets/banner.svg" alt="BorderTileAtlas · A lower-right tile gives up the first column and row and excludes bottom padding" width="100%">
 
-**Plan raster inference windows and a non-overlapping ownership crop.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Plan overlapping raster windows and inspect exactly which pixels each prediction writes back.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/BorderTileAtlas/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A model can use overlapping context while each output pixel is written **exactly once**. Select a tile in the [offline map](demo/index.html) to compare the read crop and write rectangle.
 
 ## One minute · Keep seams away from tile edges
 
@@ -57,13 +57,17 @@ python bordertileatlas.py examples/center_seams.json --json
 
 Use `local_crop` for the tile read and `ownership` for the mosaic write. Both are zero-based `[x,y,width,height]`. Each interior boundary moves by `floor((tile − stride) / 2)` into the overlap. The later tile receives any odd extra pixel. Outer edges stay clipped to the source. Default `stride` keeps the original plan. There is no blending or resampling.
 
+<img src="assets/demo.svg" alt="center_seams.json · BorderTileAtlas terminal output and exit 0" width="100%">
+
 ## Why BorderTileAtlas?
 
 - Two windows write one pixel.
 - An edge is uncovered.
 - Padding consumes most of a tile.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · pad_fraction" width="100%">
+<img src="assets/concept.svg" alt="A lower-right tile gives up the first column and row and excludes bottom padding" width="100%">
+
+The bottom-right read starts at `[1,1]` inside the tile. Write its **5 × 3** pixels at `[5,4]` in the full raster. Switch to stride mode in the demo to see the seam move.
 
 ## Quick start
 
@@ -82,8 +86,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 bordertileatlas examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="BorderTileAtlas terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -293,6 +295,8 @@ Tests verify ownership of each original pixel, local-crop reconstruction across 
 [Issues](https://github.com/llwwx/BorderTileAtlas/issues) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [0BSD license](LICENSE)
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

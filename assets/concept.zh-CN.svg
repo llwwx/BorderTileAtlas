@@ -1,40 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>BorderTileAtlas · 相邻窗口重复写入。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">相邻窗口重复写入。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">pad_fraction</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15.1" font-weight="650" fill="#eff6ff" text-anchor="end">0.08333333333333333</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="191" width="36.414" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">tiles</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">6</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">owned_pixels</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">63</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">pad_fraction</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0.90625</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">tiles</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="66.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">owned_pixels</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">6</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="37.714" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">右下切片舍弃左列、上行和下方填充</title>
+<desc id="desc">在右下切片中从 ¤[1,1]¤ 开始读，取出 **5 × 3** 个像元，写到整图的 ¤[5,4]¤。网页切换到步长模式后可以看到接缝位置变化。</desc>
+<rect x="0" y="0" width="960" height="352" rx="0" fill="#f2f6eb"/>
+<text style="white-space:pre" x="40" y="43" font-size="17" fill="#236657" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="0.9">读取  /  局部切片</text>
+<text style="white-space:pre" x="543" y="43" font-size="17" fill="#236657" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="0.9">写入  /  整图</text>
+<rect x="51" y="66" width="246" height="205" rx="0" fill="#88b7b3" opacity="0.45"/>
+<rect x="51" y="230" width="246" height="41" rx="0" fill="#236657"/>
+<defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" fill="none" stroke="#f2fce7" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="0.5"/>
+</pattern></defs>
+<rect x="51" y="230" width="246" height="41" rx="0" fill="url(#h)"/>
+<rect x="92" y="107" width="205" height="123" rx="0" fill="#96ebbf"/>
+<path d="M51 66L51 271" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M92 66L92 271" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M133 66L133 271" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M174 66L174 271" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M215 66L215 271" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M256 66L256 271" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M297 66L297 271" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M51 66L297 66" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M51 107L297 107" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M51 148L297 148" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M51 189L297 189" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M51 230L297 230" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M51 271L297 271" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<rect x="92" y="107" width="205" height="123" rx="0" fill="none" stroke="#236657" stroke-width="3"/>
+<text x="194" y="177" font-size="26" fill="#11352e" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">5 × 3</text>
+<path d="M336 160L494 160" fill="none" stroke="#236657" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M486 166L494 160L486 154" fill="none" stroke="#236657" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="411" y="142" font-size="18" fill="#11352e" font-weight="600" text-anchor="middle">15 个像元</text>
+<defs><pattern id="pad" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" fill="none" stroke="#f5bc79" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+</pattern></defs>
+<rect x="561" y="253" width="270" height="27" rx="0" fill="url(#pad)"/>
+<rect x="561" y="64" width="135" height="108" rx="0" fill="#88b7b3"/>
+<rect x="696" y="64" width="135" height="108" rx="0" fill="#b6dabc"/>
+<rect x="561" y="172" width="135" height="81" rx="0" fill="#91b7c6"/>
+<rect x="696" y="172" width="135" height="81" rx="0" fill="#96ebbf"/>
+<path d="M561 64L561 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M588 64L588 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M615 64L615 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M642 64L642 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M669 64L669 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M696 64L696 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M723 64L723 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M750 64L750 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M777 64L777 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M804 64L804 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M831 64L831 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M561 64L831 64" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M561 91L831 91" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M561 118L831 118" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M561 145L831 145" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M561 172L831 172" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M561 199L831 199" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M561 226L831 226" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M561 253L831 253" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M696 64v189M561 172h270" fill="none" stroke="#11352e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="696" y="172" width="135" height="81" rx="0" fill="none" stroke="#236657" stroke-width="4"/>
+<text x="763" y="222" font-size="25" fill="#11352e" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">5 × 3</text>
+<text style="white-space:pre" x="49" y="321" font-size="19" fill="#11352e" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">local_crop  [1, 1, 5, 3]</text>
+<text style="white-space:pre" x="557" y="321" font-size="19" fill="#11352e" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">ownership  [5, 4, 5, 3]</text>
 </svg>

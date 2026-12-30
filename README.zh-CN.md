@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="BorderTileAtlas · 切片步长、边界填充及无遗漏/重复归属裁剪规划" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="BorderTileAtlas · 右下切片舍弃左列、上行和下方填充" width="100%">
 
-**切片步长、边界填充及无遗漏/重复归属裁剪规划**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**规划重叠的栅格推理窗口，逐窗检查每块预测应回填哪些像元。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/BorderTileAtlas/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+推理时可以保留重叠上下文，拼接时每个像元只写**一次**。在[离线拼接图](demo/index.html)上选择切片，对照局部裁剪和回填矩形。
 
 ## 一分钟上手 · 让拼接缝远离瓦片边缘
 
@@ -57,13 +57,17 @@ python bordertileatlas.py examples/center_seams.json --json
 
 按 `local_crop` 从瓦片读取，按 `ownership` 写入拼接图。两者均采用从 0 开始的 `[x,y,宽,高]`。每条内部边界向重叠区内移动 `floor((窗口尺寸 − 步长) / 2)`，奇数多出的一格归后一个瓦片。外边缘只保留原图中的有效像元。默认 `stride` 保留原方案。工具不做融合或重采样。
 
+<img src="assets/demo.zh-CN.svg" alt="center_seams.json 的终端结果及退出码 0" width="100%">
+
 ## 为什么用 BorderTileAtlas
 
 - 相邻窗口重复写入。
 - 边界像元缺失。
 - 填充区域占比过高。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · pad_fraction" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="右下切片舍弃左列、上行和下方填充" width="100%">
+
+在右下切片中从 `[1,1]` 开始读，取出 **5 × 3** 个像元，写到整图的 `[5,4]`。网页切换到步长模式后可以看到接缝位置变化。
 
 ## 快速开始
 
@@ -82,8 +86,6 @@ bordertileatlas examples/clean.json --json
 ```bash
 bordertileatlas examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="BorderTileAtlas 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -293,6 +295,8 @@ python -m build
 [问题反馈](https://github.com/llwwx/BorderTileAtlas/issues) · [贡献指南](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [0BSD 许可证](LICENSE)
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

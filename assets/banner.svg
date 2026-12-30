@@ -1,28 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>BorderTileAtlas · Plan raster inference windows and a non-overlapping ownership crop.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ffb889" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ffb889" text-anchor="start">RASTER</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">BorderTileAtlas</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Plan raster inference windows and a non-</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">overlapping ownership crop.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ffb889"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">pad_fraction</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18.3" font-weight="650" fill="#eff6ff" text-anchor="end">0.08333333333333333</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0.90625</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">BorderTileAtlas</title>
+<desc id="desc">Plan overlapping raster windows and inspect exactly which pixels each prediction writes back.</desc>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#11352e"/>
+<defs><pattern id="pad" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" fill="none" stroke="#f5bc79" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+</pattern></defs>
+<rect x="583" y="228" width="290" height="29" rx="0" fill="url(#pad)"/>
+<rect x="583" y="25" width="145" height="116" rx="0" fill="#88b7b3"/>
+<rect x="728" y="25" width="145" height="116" rx="0" fill="#b6dabc"/>
+<rect x="583" y="141" width="145" height="87" rx="0" fill="#91b7c6"/>
+<rect x="728" y="141" width="145" height="87" rx="0" fill="#96ebbf"/>
+<path d="M583 25L583 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M612 25L612 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M641 25L641 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M670 25L670 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M699 25L699 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M728 25L728 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M757 25L757 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M786 25L786 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M815 25L815 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M844 25L844 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M873 25L873 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M583 25L873 25" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M583 54L873 54" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M583 83L873 83" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M583 112L873 112" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M583 141L873 141" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M583 170L873 170" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M583 199L873 199" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M583 228L873 228" fill="none" stroke="#11352e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<path d="M728 25v203M583 141h290" fill="none" stroke="#11352e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="699" y="112" width="174" height="145" rx="0" fill="none" stroke="#f5bc79" stroke-width="4"/>
+<rect x="728" y="141" width="145" height="87" rx="0" fill="none" stroke="#f2fce7" stroke-width="3"/>
+<text style="white-space:pre" x="48" y="53" font-size="16" fill="#96ebbf" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">RASTER   /   10 × 7</text>
+<text x="46" y="127" font-size="57" fill="#f2fce7" font-weight="700" letter-spacing="-1.4">BorderTileAtlas</text>
+<text x="48" y="179" font-size="26" fill="#f2fce7" font-weight="500">Read the overlap.</text>
+<text x="48" y="214.1" font-size="26" fill="#f2fce7" font-weight="500">Write each pixel once.</text>
 </svg>
