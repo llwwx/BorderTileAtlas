@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <title id="title">右下切片舍弃左列、上行和下方填充</title>
-<desc id="desc">在右下切片中从 ¤[1,1]¤ 开始读，取出 **5 × 3** 个像元，写到整图的 ¤[5,4]¤。网页切换到步长模式后可以看到接缝位置变化。</desc>
+<desc id="desc">在右下切片中从 [1,1] 开始读，取出 5 × 3 个像元，写到整图的 [5,4]。网页切换到步长模式后可以看到接缝位置变化。</desc>
 <rect x="0" y="0" width="960" height="352" rx="0" fill="#f2f6eb"/>
 <text style="white-space:pre" x="40" y="43" font-size="17" fill="#236657" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="0.9">读取  /  局部切片</text>
 <text style="white-space:pre" x="543" y="43" font-size="17" fill="#236657" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="0.9">写入  /  整图</text>
