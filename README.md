@@ -12,6 +12,8 @@
 
 A model can use overlapping context while each output pixel is written **exactly once**. Select a tile in the [offline map](demo/index.html) to compare the read crop and write rectangle.
 
+[Open the desktop preview](assets/browser.png)
+
 ## One minute · Keep seams away from tile edges
 
 Run a 6 × 5 model window at strides 4 × 3. With `"ownership_mode":"center"`, the lower-right tile drops a one-pixel margin on top and left. Try **Center seams** in the [offline demo](demo/index.html).
