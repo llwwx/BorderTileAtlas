@@ -244,15 +244,18 @@ bordertileatlas examples/clean.json --json
 | `valid` | [vw, vh] | 实际可读取的有效尺寸 |
 | `pad_right_bottom` | [tw−vw, th−vh] | 补齐模型输入的右侧、底部填充 |
 | `ownership` | [x, y, ow, oh] | 唯一全局输出归属矩形 |
+| `local_crop` | [left, top, ow, oh] | 从预测瓦片读取的局部矩形，仅 `center` 模式提供 |
 
-例如第一行最后一个窗口从 x=6、y=0 开始，请求 4 × 4 输入，实际读取 3 × 4，右侧填充一列，最终仅归属 3 × 3 像素。全部输出按左上角步长网格定义归属，最后一行与列延伸到原图边界。
+例如第一行最后一个窗口从 x=6、y=0 开始，请求 4 × 4 输入，实际读取 3 × 4，右侧填充一列，最终仅归属 3 × 3 像素。本例采用默认的 `stride` 模式。切换到 `center` 后，内部接缝移入重叠区，最后一行与列仍延伸到原图边界。
 
 ### 将预测写入全局影像恰好一次
 
-读取有效区域、填充至指定大小后推理。若预测数组的空间维度在前（如 NumPy 图像数组），则将局部左上角裁剪写入独立的全局归属区域：
+读取有效区域、填充至指定大小后推理。对 `details.windows` 中的每条 `entry`，分别取全局目标和对应的局部裁剪框。下面假设预测数组的空间维在前。只有默认模式始终从瓦片左上角开始读取。
 
 ```python
-output[y : y + oh, x : x + ow] = tile_prediction[:oh, :ow]
+x, y, ow, oh = entry["ownership"]
+left, top, _, _ = entry.get("local_crop", [0, 0, ow, oh])
+output[y : y + oh, x : x + ow] = tile_prediction[top : top + oh, left : left + ow]
 ```
 
 尾部通道维保持不变，填充像素不会被写入。重叠上下文是否改善模型预测属于另一问题，与此处确定性归属规则无关。

@@ -244,15 +244,18 @@ Each entry in `details.windows` contains:
 | `valid` | [vw, vh] | In-bounds pixels to read |
 | `pad_right_bottom` | [tw−vw, th−vh] | Padding required to fill the input tile |
 | `ownership` | [x, y, ow, oh] | Unique global destination rectangle |
+| `local_crop` | [left, top, ow, oh] | Source rectangle within the prediction, present only in `center` mode |
 
-For example, the last window in the first row starts at x=6, y=0. It requests a 4 × 4 tile, reads only 3 × 4, pads one column, and owns 3 × 3 pixels. All output rectangles use top-left stride cells; the final row/column extends to the image border.
+For example, the last window in the first row starts at x=6, y=0. It requests a 4 × 4 tile, reads only 3 × 4, pads one column, and owns 3 × 3 pixels. This example uses the default `stride` mode. In `center` mode, interior seams move into the overlap while the last row and column still reach the image border.
 
 ### Stitch predictions exactly once
 
-Read the valid window, pad to the requested shape, then infer. Given a prediction with spatial axes first (for example a NumPy array), place the local top-left crop into its unique global output rectangle:
+Read the valid window, pad to the requested shape, then infer. For each `entry` in `details.windows`, use the global destination and the corresponding local crop. This example assumes the prediction has its spatial axes first. Only the default mode always reads from the top left.
 
 ```python
-output[y : y + oh, x : x + ow] = tile_prediction[:oh, :ow]
+x, y, ow, oh = entry["ownership"]
+left, top, _, _ = entry.get("local_crop", [0, 0, ow, oh])
+output[y : y + oh, x : x + ow] = tile_prediction[top : top + oh, left : left + ow]
 ```
 
 Trailing channels remain intact. No padded pixel is copied. The case where overlapping receptive-field context changes a model's prediction is separate from this deterministic ownership rule.
